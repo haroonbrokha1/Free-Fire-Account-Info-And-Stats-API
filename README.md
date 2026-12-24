@@ -1,478 +1,764 @@
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-269539?style=for-the-badge&logo=nginx&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![CI/CD](https://img.shields.io/badge/CI/CD-4CAF50?style=for-the-badge&logo=continuousintegration&logoColor=white)
-![REST API](https://img.shields.io/badge/REST_API-02569B?style=for-the-badge&logo=rest&logoColor=white)
-![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
-![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+# HL Gaming Official - Free Fire API v2
 
-# Free Fire Account Info API - HL Gaming Official
+<div align="center">
 
-The **HL Gaming Official Free Fire API (All-in-One)** is a powerful and secure RESTful JSON API that allows developers to access Free Fire player account details across more than 14 regions worldwide. It provides accurate, real-time player data including level, rank, guild, region, and overall profile information through a single, unified endpoint. Designed for reliability, simplicity, and high performance, this API is ideal for game dashboards, automation tools, and data analysis systems.
+<img src="assets/banner.svg" alt="HL Gaming Official Free Fire API v2" width="100%">
 
-Developers can integrate the API seamlessly using standard GET requests and retrieve structured JSON responses ready for frontend or backend usage. Authentication is mandatory for all requests using an assigned **API key** and **developer UID**, ensuring security and controlled access. The system is optimized for global use with multi-region endpoint routing for faster response times and enhanced data consistency.
+### Build Free Fire bots, stats sites and top-up stores without running your own data pipeline
 
-All users must include proper parameters such as `PlayerUid`, `region`, `useruid`, and `api` in their requests to obtain a valid response. For official documentation, key generation, and region details, please visit the HL Gaming Official website and the API documentation page.
-## GET Request - Free Fire Account Information
+![API](https://img.shields.io/badge/API-v2-2563EB?style=for-the-badge)
+![Regions](https://img.shields.io/badge/Regions-15-16A34A?style=for-the-badge)
+![Free plan](https://img.shields.io/badge/Free_plan-Available-F97316?style=for-the-badge)
+![Updated](https://img.shields.io/badge/Updated-Dec_24_2026-6B7280?style=for-the-badge)
 
-The **HL Gaming Official Free Fire API (All-in-One)** allows developers to retrieve complete account details of any Free Fire player using a simple **GET request**. This endpoint provides structured JSON responses containing all essential information such as player stats, rank data, guild info, credit score, pet details, and more.
+[![Get your API key](https://img.shields.io/badge/GET_YOUR_API_KEY-F97316?style=for-the-badge)](https://www.hlgamingofficial.com/page/api)
+[![Try it live](https://img.shields.io/badge/TRY_IT_LIVE-2563EB?style=for-the-badge)](https://www.hlgamingofficial.com/page/sandbox-api-playground)
+[![See plans](https://img.shields.io/badge/SEE_PLANS-111827?style=for-the-badge)](https://www.hlgamingofficial.com/page/api-pricing)
 
-### Base Endpoint
+[Quick start](#quick-start) &nbsp;|&nbsp; [APIs](#api-catalog) &nbsp;|&nbsp; [Schemas](#api-reference-and-schemas) &nbsp;|&nbsp; [Bot example](#build-a-discord-command) &nbsp;|&nbsp; [Support](#support-and-license)
+
+</div>
+
+---
+
+## Why developers choose it
+
+<table>
+<tr>
+<td width="333" valign="top"><h3>One key</h3>Six APIs with the same authentication and predictable JSON. No game login and no sessions to maintain.</td>
+<td width="333" valign="top"><h3>Clear errors</h3>Stable error codes and a <code>retryable</code> flag, so your app knows what to do next.</td>
+<td width="333" valign="top"><h3>Start free</h3>Account info, cosmetics icons, validation and ban checks work on the Free plan for hobby projects.</td>
+</tr>
+</table>
+
+Serving developers in production since January 2025.
+
+## What you can build
+
+You probably already have an idea in mind. Follow the path that matches it, and you will know which APIs to call.
+
+```mermaid
+flowchart TD
+    Q{"What are you building?"} --> A["Player bot"]
+    Q --> B["Top-up store"]
+    Q --> C["Tournament"]
+    Q --> D["Stats site"]
+    A --> A1["Account Info + Cosmetics"]
+    B --> B1["Validation + Cosmetics"]
+    C --> C1["Validation + Ban Check"]
+    D --> D1["Player Stats + Account Info"]
 ```
-https://proapis.hlgamingofficial.com/main/games/freefire/account/api
+
+<table width="100%">
+<thead>
+<tr>
+<th width="526" align="left">Your idea</th>
+<th width="368" align="left">APIs to combine</th>
+<th width="105" align="left">Start on</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Discord or Telegram player bot</td><td>Account Info + Cosmetics</td><td>Free</td></tr>
+<tr><td>Top-up checkout that confirms the player</td><td>Validation + Cosmetics</td><td>Free</td></tr>
+<tr><td>Tournament registration screening</td><td>Validation + Ban Check</td><td>Free</td></tr>
+<tr><td>Stats dashboard or leaderboard</td><td>Player Stats + Account Info</td><td>Student</td></tr>
+<tr><td>Community rewards panel</td><td>Validation + Likes Generator</td><td>Student</td></tr>
+</tbody>
+</table>
+
+---
+
+## Contents
+
+- [API catalog](#api-catalog)
+- [Quick start](#quick-start)
+- [Discord command example](#build-a-discord-command)
+- [Authentication](#authentication)
+- [Supported regions](#supported-regions)
+- [API reference and schemas](#api-reference-and-schemas)
+- [Usage and errors](#usage-and-errors)
+- [Migrating from the previous API](#migrating-from-the-previous-api)
+- [Best practices](#best-practices)
+- [Support and license](#support-and-license)
+
+---
+
+## API catalog
+
+<table width="100%">
+<thead>
+<tr>
+<th width="158" align="left">API</th>
+<th width="375" align="left">What you get</th>
+<th width="75" align="left">Methods</th>
+<th width="242" align="left">Minimum plan</th>
+<th width="150" align="left">Full documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Account Information</td><td>Public profile, clan, pet, optional stats and heroic seasons</td><td>GET, POST</td><td>Free (<code>stats=true</code>: Student)</td><td><a href="https://www.hlgamingofficial.com/page/free-fire-api-data-documentation">Open docs</a></td></tr>
+<tr><td>Player Stats</td><td>BR and CS, ranked and career statistics</td><td>GET, POST</td><td>Student</td><td><a href="https://www.hlgamingofficial.com/page/free-fire-player-stats-api">Open docs</a></td></tr>
+<tr><td>Account Cosmetics</td><td>Ready-to-display image URLs, banner and outfit card</td><td>POST</td><td>Free (full showcase: Student)</td><td><a href="https://www.hlgamingofficial.com/page/hl-gaming-official-free-fire-outfits">Open docs</a></td></tr>
+<tr><td>Account Validation</td><td>Whether a UID exists, with basic details</td><td>GET, POST</td><td>Free</td><td><a href="https://www.hlgamingofficial.com/page/free-fire-account-uid-validation-api">Open docs</a></td></tr>
+<tr><td>Ban Check</td><td>Live full lockdown ban status</td><td>GET, POST</td><td>Free</td><td><a href="https://www.hlgamingofficial.com/page/free-fire-account-ban-check-api">Open docs</a></td></tr>
+<tr><td>Likes Generator</td><td>Like delivery with a countable result</td><td>GET, POST</td><td>Student</td><td><a href="https://www.hlgamingofficial.com/page/free-fire-likes-generator-api">Open docs</a></td></tr>
+</tbody>
+</table>
+
+The Free plan is intended for hobby and non-production use.
+
+```mermaid
+flowchart LR
+    A[Your app or bot] --> B[Your backend]
+    B -->|X-API-KEY| C[apis.hlgamingofficial.com]
+    C --> D[Account Info]
+    C --> E[Player Stats]
+    C --> F[Cosmetics]
+    C --> G[Validation]
+    C --> H[Ban Check]
+    C --> I[Likes]
 ```
 
-### Method
-```
-GET
+---
+
+## Quick start
+
+Give it about two minutes. You will create a key, send one request and see a real player come back.
+
+1. Create an account in the [developer console](https://www.hlgamingofficial.com/page/api).
+2. Click **Register as a dev**, then **Generate API key**. The key is shown only once.
+3. Send your first request.
+
+Here is what happens behind that single call:
+
+```mermaid
+sequenceDiagram
+    participant U as Your user
+    participant S as Your backend
+    participant H as HL Gaming API
+    U->>S: Enters UID and region
+    S->>H: Request with X-API-KEY
+    H->>H: Check key, plan and quota
+    H->>H: Validate and look up
+    H-->>S: JSON data, usage, request_id
+    S-->>U: Player card
 ```
 
-### Required Query Parameters
-| Parameter | Description |
-|------------|--------------|
-| `sectionName` | The data section to retrieve. Use `AllData` to fetch full account details. |
-| `PlayerUid` | The unique identifier of the Free Fire player. |
-| `region` | The player’s region code (e.g., pk, ind, br, sg, us, ru). |
-| `useruid` | Your developer UID from the HL Gaming dashboard. |
-| `api` | Your secret API key for authorization. Obtain it from [https://www.hlgamingofficial.com/p/api.html](https://www.hlgamingofficial.com/p/api.html). |
-
-### Example Request
 ```bash
-curl -X GET "https://proapis.hlgamingofficial.com/main/games/freefire/account/api?sectionName=AllData&PlayerUid=9351564274&region=pk&useruid={your_useruid}&api={your_api_key}"
+curl "https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/information/accountInfo?uid=9351564274&region=PK" \
+  -H "X-API-KEY: YOUR_API_KEY"
 ```
 
-### Example Response
+**Node.js**
+
+```javascript
+const url = new URL('https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/information/accountInfo')
+url.searchParams.set('uid', '9351564274')
+url.searchParams.set('region', 'PK')
+
+const response = await fetch(url, {
+  headers: { 'X-API-KEY': process.env.HL_API_KEY }
+})
+const result = await response.json()
+
+if (!response.ok) throw new Error(result.error.code)
+console.log(result.data.basicInfo.nickname)
+```
+
+**Python**
+
+```python
+import os
+import requests
+
+response = requests.get(
+    "https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/information/accountInfo",
+    params={"uid": "9351564274", "region": "PK"},
+    headers={"X-API-KEY": os.environ["HL_API_KEY"]},
+    timeout=15,
+)
+result = response.json()
+response.raise_for_status()
+print(result["data"]["basicInfo"]["nickname"])
+```
+
+---
+
+## Build a Discord command
+
+A player lookup for `discord.js`. Register a `player` command with `uid` and `region` string options, then handle it:
+
+```javascript
+const BASE = 'https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts'
+
+client.on('interactionCreate', async (i) => {
+  if (!i.isChatInputCommand() || i.commandName !== 'player') return
+  await i.deferReply()
+
+  try {
+    const res = await fetch(`${BASE}/information/accountInfo`, {
+      method: 'POST',
+      headers: { 'X-API-KEY': process.env.HL_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uid: i.options.getString('uid'), region: i.options.getString('region') })
+    })
+    const body = await res.json()
+    if (!res.ok) return await i.editReply(`Lookup failed: ${body.error?.code}`)
+
+    const p = body.data.basicInfo
+    await i.editReply(`**${p.nickname}** | Level ${p.level} | ${p.liked} likes | ${p.region}`)
+  } catch {
+    await i.editReply('The service could not be reached. Please try again.')
+  }
+})
+```
+
+---
+
+## Authentication
+
+Send your key in the `X-API-KEY` header. It works for every API above.
+
+```http
+X-API-KEY: YOUR_API_KEY
+```
+
+> [!IMPORTANT]
+> **Keep the key on your server.** Never place it in browser code, mobile apps or public repositories.
+
+- Restrict a key by IP address or User-Agent (up to 20 entries).
+- Pause, resume or regenerate it from the [dashboard](https://www.hlgamingofficial.com/page/api).
+- Regenerating revokes the old key immediately.
+
+---
+
+## Supported regions
+
+<table width="100%">
+<thead>
+<tr>
+<th width="138" align="left">Code</th>
+<th width="190" align="left">Region</th>
+<th width="138" align="left">Code</th>
+<th width="172" align="left">Region</th>
+<th width="138" align="left">Code</th>
+<th width="224" align="left">Region</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>ME</code></td><td>Middle East</td><td><code>BD</code></td><td>Bangladesh</td><td><code>NA</code></td><td>North America</td></tr>
+<tr><td><code>IND</code></td><td>India</td><td><code>PK</code></td><td>Pakistan</td><td><code>SAC</code></td><td>South America</td></tr>
+<tr><td><code>ID</code></td><td>Indonesia</td><td><code>TW</code></td><td>Taiwan</td><td><code>BR</code></td><td>Brazil</td></tr>
+<tr><td><code>VN</code></td><td>Vietnam</td><td><code>EUROPE</code></td><td>Europe</td><td><code>SG</code></td><td>Singapore</td></tr>
+<tr><td><code>TH</code></td><td>Thailand</td><td><code>CIS</code></td><td>CIS</td><td><code>US</code></td><td>United States</td></tr>
+</tbody>
+</table>
+
+---
+
+## API reference and schemas
+
+All paths are relative to:
+
+```
+https://apis.hlgamingofficial.com/apis/games/modules/freefire
+```
+
+`GET` reads the query string. `POST` reads a JSON body (`Content-Type: application/json`). Send `uid` as a string. The examples below are shortened; each documentation link has the complete schema.
+
+### 1. Account Information
+
+Start here if you want to show who a player is. One call gives you their name, level, ranks, outfit, pet and clan, and you can ask for lifetime stats when you need them.
+
+`GET | POST` `/accounts/information/accountInfo`
+
+<table width="100%">
+<thead>
+<tr>
+<th width="198" align="left">Parameter</th>
+<th width="93" align="left">Required</th>
+<th width="186" align="left">Default</th>
+<th width="523" align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>uid</code></td><td>Yes</td><td>-</td><td>1 to 32 digits</td></tr>
+<tr><td><code>region</code></td><td>Yes</td><td>-</td><td>Region code</td></tr>
+<tr><td><code>stats</code></td><td>No</td><td><code>false</code></td><td>Adds solo, duo and squad statistics (Student or higher)</td></tr>
+<tr><td><code>heroicInfo</code></td><td>No</td><td><code>false</code></td><td>Adds heroic season history</td></tr>
+<tr><td><code>matchmode</code></td><td>No</td><td><code>0</code></td><td>Match mode</td></tr>
+<tr><td><code>cache</code> / <code>force</code></td><td>No</td><td><code>true</code> / <code>false</code></td><td>Freshness control</td></tr>
+</tbody>
+</table>
+
+<details>
+<summary><strong>Response schema</strong></summary>
+
 ```json
 {
-  "source": "HL Gaming Official",
-  "endpoint": "AllData",
-  "result": {
-    "AccountInfo": {
-      "AccountAvatarId": 902046036,
-      "AccountBPBadges": 33,
-      "AccountBPid": 1001000083,
-      "AccountBannerId": 901048012,
-      "AccountCreateTime": 1715887148,
-      "AccountEXP": 475955,
-      "AccountLastLogin": 1744559723,
-      "AccountLevel": 54,
-      "AccountLikes": 2303,
-      "AccountName": "༄ᴾᴿᴼ✿ʜᴀʀᴏᴏɴ࿐",
-      "AccountRegion": "pk",
-      "AccountSeasonId": 44,
-      "AccountType": 1,
-      "BrMaxRank": 321,
-      "BrRankPoint": 3633,
-      "CsMaxRank": 309,
-      "CsRankPoint": 32,
-      "EquippedWeapon": [907104815],
-      "ReleaseVersion": "OB48",
-      "ShowBrRank": true,
-      "ShowCsRank": true
+  "call_id": "call_example",
+  "data": {
+    "basicInfo": {
+      "accountId": "9351564274",
+      "nickname": "Player",
+      "level": 55,
+      "exp": 512805,
+      "liked": 20064,
+      "region": "PK",
+      "rank": 301,
+      "csRank": 301,
+      "createAt": "1715887148",
+      "lastLoginAt": "1790498322",
+      "releaseVersion": "OB55"
     },
-    "AccountProfileInfo": {
-      "EquippedOutfit": [204000345, 203046040, 211048038, 205046027, 211036046, 214000000],
-      "EquippedSkills": [16, 6201, 8, 1, 16, 1806, 8, 2, 16, 6906, 8, 3, 16, 5206]
-    },
-    "GuildInfo": {
-      "GuildCapacity": 40,
-      "Guildid": "3072889293",
-      "GuildLevel": 4,
-      "GuildMember": 39,
-      "GuildName": "Mᴋ᭄Gᴀᴍɪɴɢ❤︎",
-      "GuildOwner": "7144371811"
-    },
-    "captainBasicInfo": {
-      "accountId": "7144371811",
-      "accountType": 1,
-      "badgeCnt": 51,
-      "badgeId": "1001000083",
-      "createAt": "1670344853",
-      "csMaxRank": 321,
-      "csRank": 321,
-      "csRankingPoints": 101,
-      "exp": 831967,
-      "headPic": "902000120",
-      "lastLoginAt": "1744363838",
-      "level": 59,
-      "liked": 2757,
-      "maxRank": 324,
-      "nickname": "Mᴋ᭄LEADER❤︎",
-      "pinId": "910040001",
-      "rank": 324,
-      "rankingPoints": 5323,
-      "region": "pk",
-      "releaseVersion": "OB48",
-      "seasonId": 44,
-      "showBrRank": true,
-      "showCsRank": true,
-      "title": 904190040
-    },
-    "creditScoreInfo": {
-      "creditScore": 100,
-      "periodicSummaryEndTime": "1744860016",
-      "periodicSummaryStartTime": "1744600816"
-    },
-    "petInfo": {
-      "exp": 504,
-      "id": 1300000101,
-      "isSelected": true,
-      "level": 4,
-      "selectedSkillId": 1315000009,
-      "skinId": 1310000102
-    },
-    "socialinfo": {
-      "AccountLanguage": "Language_English",
-      "AccountPreferMode": "Prefermode_br",
-      "AccountSignature": "••°FOUNDER & CEO OF HL GAMING OFFICIAL WEBSITE°••"
+    "profileInfo": { "clothes": [204045008], "equipedSkills": [16, 5606] },
+    "socialInfo": { "language": "Language_EN", "signature": "..." },
+    "petInfo": { "id": 1300000101, "level": 4 },
+    "clanBasicInfo": {},
+    "captainBasicInfo": {},
+    "creditScoreInfo": { "creditScore": 100 },
+    "diamondCostRes": { "diamondCost": 390 },
+    "playerStats": "only with stats=true",
+    "heroicInfo": "only with heroicInfo=true"
+  },
+  "meta": { "uid": "9351564274", "region": "PK", "cached": false },
+  "request_id": "req_example",
+  "usage": { "usedToday": 3, "dailyLimit": 166, "remainingToday": 163 }
+}
+```
+
+</details>
+
+**[Full Account Information documentation](https://www.hlgamingofficial.com/page/free-fire-api-data-documentation)**
+
+### 2. Player Stats
+
+A profile tells you who someone is. These numbers tell you how they actually play, with averages and rates already worked out for you.
+
+```mermaid
+flowchart LR
+    P["playerStats"] --> BR["mode: br"]
+    P --> CS["mode: cs"]
+    BR --> B1["br-ranked"]
+    BR --> B2["br-career"]
+    BR --> B3["battle-royal"]
+    CS --> C1["cs-ranked"]
+    CS --> C2["cs-career"]
+    CS --> C3["clash-squad"]
+```
+
+`GET | POST` `/accounts/stats/playerStats`
+
+<table width="100%">
+<thead>
+<tr>
+<th width="181" align="left">Parameter</th>
+<th width="277" align="left">Required</th>
+<th width="542" align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>uid</code>, <code>region</code></td><td>Yes</td><td>Target account</td></tr>
+<tr><td><code>mode</code></td><td>Yes, unless <code>megaStats</code></td><td><code>br</code> or <code>cs</code></td></tr>
+<tr><td><code>include</code></td><td>No</td><td>BR: <code>br-ranked</code>, <code>br-career</code>, <code>battle-royal</code>. CS: <code>cs-ranked</code>, <code>cs-career</code>, <code>clash-squad</code></td></tr>
+<tr><td><code>megaStats</code></td><td>No</td><td>All six categories in one response</td></tr>
+<tr><td><code>force</code></td><td>No</td><td>Bypass cached results</td></tr>
+</tbody>
+</table>
+
+```bash
+curl "https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/stats/playerStats?uid=393866425&region=PK&mode=cs&include=cs-career" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+<details>
+<summary><strong>Response schema</strong></summary>
+
+```json
+{
+  "data": {
+    "uid": "393866425",
+    "region": "PK",
+    "mode": "cs",
+    "includes": ["cs-career"],
+    "status": "success",
+    "stats": {
+      "cs-career": {
+        "accountId": "393866425",
+        "gamesPlayed": 10384,
+        "kills": 52570,
+        "wins": 6028,
+        "breakdown": { "damage": 26406443, "deaths": 38153, "headShotKills": 20950 },
+        "summary": { "killDeathRatio": 1.38, "winRate": 58.05, "headshotRate": 39.85 }
+      }
     }
-  },
-  "usage": {
-    "usedToday": 5,
-    "dailyLimit": 50,
-    "remainingToday": 45
   }
 }
 ```
 
-### Notes
-- Always include valid credentials (`useruid` and `api`) to avoid authentication errors.
-- The `sectionName=AllData` parameter fetches full account information in a single call.
-- Data refreshes automatically based on Garena’s live servers.
-- To generate your **API key** and **developer UID**, visit:  
-  [https://www.hlgamingofficial.com/p/api.html](https://www.hlgamingofficial.com/p/api.html)
+Battle Royale categories are split into `solo`, `duo` and `squad` blocks. Rates are already percentages.
 
-  
-## Full Documentation and Advanced Usage
+</details>
 
-The **HL Gaming Official Free Fire API (All-in-One)** offers a complete and advanced documentation hub for developers who need deeper integration options, advanced filtering, and access to multiple Free Fire data endpoints beyond the `AllData` section.
+**[Full Player Stats documentation](https://www.hlgamingofficial.com/page/free-fire-player-stats-api)**
 
-The documentation includes:
-- Detailed descriptions of each API endpoint and response object  
-- Inline code examples in multiple languages (Node.js, Python, PHP, etc.)  
-- Error handling and troubleshooting guides  
-- Parameter breakdowns for `AccountInfo`, `GuildInfo`, `RankData`, `CreditScore`, and other sections  
-- Usage limits, rate control details, and best practices for optimized API calls  
+### 3. Account Cosmetics
 
-Developers are strongly encouraged to refer to the full documentation for professional implementation, production-level integration, and secure API handling.
+Item IDs are not much to look at. This API turns them into pictures you can drop straight into a web page or a Discord embed.
 
-For the complete API reference and technical guide, visit the official documentation page:  
-[https://www.hlgamingofficial.com/p/free-fire-api-data-documentation.html](https://www.hlgamingofficial.com/p/free-fire-api-data-documentation.html)
+`POST` `/accounts/information/accountMedia`
 
-## Player Statistics Data (Solo, Duo, Squad)
+<table width="100%">
+<thead>
+<tr>
+<th width="197" align="left">Parameter</th>
+<th width="105" align="left">Required</th>
+<th width="105" align="left">Default</th>
+<th width="592" align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>uid</code>, <code>region</code></td><td>Yes</td><td>-</td><td>Target account</td></tr>
+<tr><td><code>fullShowcase</code></td><td>No</td><td><code>true</code></td><td>Adds full banner and outfit card (Student or higher)</td></tr>
+<tr><td><code>mediaSections</code></td><td>No</td><td>All</td><td>Return only selected images</td></tr>
+</tbody>
+</table>
 
-The **HL Gaming Official Free Fire Player Stats API** provides in-depth gameplay analytics for each player, including detailed combat performance across **Solo**, **Duo**, and **Squad (Quad)** modes. This data allows developers to build leaderboards, player comparison tools, and advanced analytical dashboards.
-
-Each request returns structured data in JSON format, summarizing gameplay performance such as total kills, deaths, headshots, wins, distance traveled, survival time, and more — all sourced directly from Free Fire’s live servers.
-
-### Example Data Response
-
-```json
-"playerStats": {
-  "duostats": {
-    "accountid": "12345678",
-    "detailedstats": {
-      "damage": 69400,
-      "deaths": 81,
-      "distancetravelled": 321696,
-      "headshotkills": 18,
-      "headshots": 44,
-      "highestkills": 31,
-      "knockdown": 167,
-      "pickups": 4728,
-      "revives": 12,
-      "roadkills": 8,
-      "survivaltime": 55504,
-      "topntimes": 45
-    },
-    "gamesplayed": 95,
-    "kills": 222,
-    "wins": 14
-  },
-  "quadstats": {
-    "accountid": "12345678",
-    "detailedstats": {
-      "damage": 4978192,
-      "deaths": 2150,
-      "distancetravelled": 15777516,
-      "headshotkills": 854,
-      "headshots": 2207,
-      "highestkills": 23,
-      "knockdown": 8733,
-      "pickups": 265771,
-      "revives": 1778,
-      "roadkills": 19,
-      "survivaltime": 2711693,
-      "topntimes": 2352
-    },
-    "gamesplayed": 3771,
-    "kills": 9881,
-    "wins": 1621
-  },
-  "solostats": {
-    "accountid": "12345678",
-    "detailedstats": {
-      "damage": 355099,
-      "deaths": 283,
-      "distancetravelled": 1405443,
-      "headshotkills": 162,
-      "headshots": 243,
-      "highestkills": 34,
-      "pickups": 24604,
-      "roadkills": 24,
-      "survivaltime": 231765,
-      "topntimes": 222
-    },
-    "gamesplayed": 381,
-    "kills": 1279,
-    "wins": 98
-  }
-}
-```
-
-### Data Explanation
-
-| Field | Description |
-|--------|--------------|
-| `gamesplayed` | Total matches played in that mode. |
-| `wins` | Total matches won. |
-| `kills` | Total player eliminations. |
-| `damage` | Total cumulative damage dealt. |
-| `deaths` | Total number of times the player was eliminated. |
-| `headshotkills` | Number of kills by headshot. |
-| `survivaltime` | Total survival time across matches (in seconds). |
-| `topntimes` | Number of times the player finished in the top N placements. |
-
-### Usage
-
-To fetch this data, use our dedicated **Player Stats API**, which provides comprehensive and up-to-date performance data for every registered Free Fire player.
-
-👉 Access the detailed Player Stats API documentation here:  
-[https://www.hlgamingofficial.com/p/free-fire-player-stats-api.html](https://www.hlgamingofficial.com/p/free-fire-player-stats-api.html)
-
-## Free Fire Likes Generator API
-
-The **HL Gaming Official Free Fire Likes Generator API** allows developers to **send or simulate player likes** to a Free Fire account securely through an authenticated request. This endpoint enables automated like generation for engagement systems, community events, or reward-based integrations while ensuring proper validation and daily claim limits.
-
-Each player can only receive likes **once every 24 hours**, and all actions are tracked for transparency through your HL Gaming Developer Dashboard.
-
----
-
-### Example Responses
-
-#### Already Claimed
-
-```json
-{
-  "source":"HL Gaming Official",
-  "endpoint":"data/likes",
-  "result":{
-    "LikesAfterCommand":6233,
-    "LikesBeforeCommand":6233,
-    "LikesGivenByAPI":0,
-    "PlayerNickname":"PlayerOne",
-    "TokensUsed":41,
-    "UID":8651617771,
-    "status":2
-  },
-  "message":"Hello PlayerOne, it looks like you've already claimed your daily likes within the last 24 hours. Please try again after 24 hours. Thank you for understanding!",
-  "usage":{"usedToday":53,"dailyLimit":100,"remainingToday":47}
-}
-```
-
-#### Successful Grant
-
-```json
-{
-  "source":"HL Gaming Official",
-  "endpoint":"data/likes",
-  "result":{
-    "LikesAfterCommand":6233,
-    "LikesBeforeCommand":6193,
-    "LikesGivenByAPI":40,
-    "PlayerNickname":"PlayerOne",
-    "TokensUsed":41,
-    "UID":8651617771,
-    "status":1
-  },
-  "message":"Hello PlayerOne, you’ve successfully received 40 new likes! You had 6193 before, and now you have 6233. Thank you for choosing HL Gaming Official!",
-  "usage":{"usedToday":52,"dailyLimit":100,"remainingToday":48}
-}
-```
-
----
-
-### Response Fields Explained
-
-| Field | Description |
-|--------|--------------|
-| `LikesBeforeCommand` | The total number of likes before the API request. |
-| `LikesAfterCommand` | The total number of likes after the API request. |
-| `LikesGivenByAPI` | Number of likes successfully granted by the API. |
-| `PlayerNickname` | The player's nickname as retrieved from the server. |
-| `status` | Indicates whether the request was successful (1) or already claimed (2). |
-| `usage` | Provides daily API usage statistics for your account. |
-
----
-
-### Usage Policy
-- Each account can **claim likes once per 24 hours**.
-- Unauthorized API usage or spamming requests may lead to **temporary suspension**.
-- Use responsibly in accordance with **HL Gaming Official Terms of Service**.
-
-👉 Access the full documentation here:  
-[https://www.hlgamingofficial.com/p/free-fire-likes-generator-api.html](https://www.hlgamingofficial.com/p/free-fire-likes-generator-api.html)
-
-## Free Fire Account UID Validation API
-
-The **HL Gaming Official Free Fire UID Validation API** provides a powerful, real-time verification system that ensures a given Free Fire UID belongs to a valid player across Garena’s global network. It’s perfect for use in **leaderboards**, **tournament registration**, **reward systems**, and any workflow that depends on confirming player authenticity.
-
-This API is backed by an **optimized caching layer** and **low-latency proxy system**, ensuring that each validation request executes in milliseconds — even under high load — without overloading upstream Garena endpoints.
-
----
-
-### Base Endpoint
-
-```
-https://proapis.hlgamingofficial.com/main/games/freefire/validation/api
-```
-
----
-
-### GET Example
+> [!TIP]
+> **Free plan:** always send `"fullShowcase": false`.
 
 ```bash
-# GET request with query parameters
-curl "https://proapis.hlgamingofficial.com/main/games/freefire/validation/api\
-?sectionName=freefireValidation\
-&useruid=dev123UID\
-&api=abcDEFkey123\
-&uid=12345678\
-region=SG"
+curl -X POST "https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/information/accountMedia" \
+  -H "X-API-KEY: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"uid":"9351564274","region":"PK","fullShowcase":false}'
 ```
 
-**Parameter Explanation:**
-
-| Parameter | Description |
-|------------|-------------|
-| `sectionName` | Must always be set to **freefireValidation** for this endpoint. |
-| `useruid` | Your unique developer identifier from the HL Gaming Official Dashboard. |
-| `api` | Your private API key for authentication. Keep it secure. |
-| `uid` | The Free Fire player UID you want to validate. |
-| `region` | Player’s region code (e.g., `SG` for Singapore, `BR` for Brazil, `PK` for Pakistan). |
-
-> **Tip:** Use `GET` for quick manual testing or debugging, but for production environments, prefer **POST requests** to keep your API key hidden and more secure.
-
----
-
-### Example Responses
-
-#### Valid UID
+<details>
+<summary><strong>Response schema</strong></summary>
 
 ```json
 {
-  "source": "FreeFire Validation",
-  "result": {
-    "uid": "12345678",
-    "region": "SG",
-    "valid": true,
-    "message": "UID is valid.",
-    "details": "User 'FB:ㅤ@GMRemyX' exists in region 'SG' and is at level 67.",
-    "AccountName": "FB:ㅤ@GMRemyX",
-    "AccountRegion": "SG",
-    "AccountLevel": 67
-  },
-  "usage": {
-    "usedToday": 2,
-    "dailyLimit": 999,
-    "remainingToday": 997
+  "data": {
+    "basicInfo": { "nickname": "Player", "level": 69 },
+    "media": {
+      "basicInfo": {
+        "avatarId": { "id": 902000154, "type": "item", "url": "https://..." },
+        "pinId": null,
+        "weaponSkinShows": [{ "id": 907103421, "index": 0, "url": "https://..." }]
+      },
+      "profileInfo": { "clothes": [{ "id": 203033057, "index": 0, "url": "https://..." }] },
+      "petInfo": { "id": { "id": 1300000071, "url": "https://..." } },
+      "captainBasicInfo": {},
+      "fullBanner": { "type": "banner", "url": "https://...", "expiresInSeconds": 300 },
+      "fullOutfits": { "type": "outfits", "url": "https://...", "expiresInSeconds": 300 }
+    }
   }
 }
 ```
 
-#### Invalid UID
+Image links need no API key and use no quota. Banner and outfit card links expire, so use or download them promptly.
+
+</details>
+
+**[Full Account Cosmetics documentation](https://www.hlgamingofficial.com/page/hl-gaming-official-free-fire-outfits)**
+
+### 4. Account Validation
+
+A single wrong digit can send a top-up to a stranger. Show your customer the nickname first and let them say, yes, that is me.
+
+```mermaid
+flowchart TD
+    A["Customer enters UID and region"] --> B["Your server validates"]
+    B --> C{"Result"}
+    C -->|"exists: true"| D["Show nickname and level"]
+    C -->|"exists: false"| E["Ask to check UID and region"]
+    C -->|"error"| F["Ask to try again shortly"]
+    D --> G["Customer confirms, then pays"]
+```
+
+`GET | POST` `/accounts/validation/accountValidation`
+
+Parameters: `uid` (4 to 15 digits), `region`, and optional `force`.
+
+```bash
+curl "https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/validation/accountValidation?uid=9351564274&region=PK" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+<details>
+<summary><strong>Response schema</strong></summary>
 
 ```json
 {
-  "source": "FreeFire Validation",
-  "result": {
-    "uid": "123745678",
-    "region": "SG",
-    "valid": false,
-    "message": "The UID you entered is not valid."
-  },
-  "usage": {
-    "usedToday": 5,
-    "dailyLimit": 999,
-    "remainingToday": 994
+  "data": {
+    "exists": true,
+    "cached": false,
+    "status": "success",
+    "uid": "9351564274",
+    "region": "PK",
+    "metadata": { "nickname": "Player", "level": 55, "likes": 20085 }
   }
 }
 ```
 
+A missing account returns HTTP 200 with `exists: false` and `metadata: null`. An `error` object means the check did not run.
+
+</details>
+
+**[Full Account Validation documentation](https://www.hlgamingofficial.com/page/free-fire-account-uid-validation-api)**
+
+### 5. Ban Check
+
+Run this before you let someone into a bracket or a clan. Remember that a failed check is not a clean result, so hold the decision and try again.
+
+`GET | POST` `/accounts/moderation/bannedAccountCheck`
+
+Parameters: `uid`, `region`, and optional `playerInfo` (default `true`), `cache`, `force`.
+
+```bash
+curl "https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/moderation/bannedAccountCheck?uid=9351564274&region=PK" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+<details>
+<summary><strong>Response schema</strong></summary>
+
+```json
+{
+  "data": {
+    "isBanned": false,
+    "banType": "none",
+    "banPeriod": 0,
+    "msg": "This player is currently not banned.",
+    "status": "success",
+    "verified": true,
+    "source": "HL Gaming Official",
+    "playerInfo": { "uid": "12345678", "nickname": "ExamplePlayer", "level": 69 }
+  }
+}
+```
+
+</details>
+
+> Reports full lockdown bans only. Temporary bans and blacklist status are not covered.
+
+**[Full Ban Check documentation](https://www.hlgamingofficial.com/page/free-fire-account-ban-check-api)**
+
+### 6. Likes Generator
+
+Send likes and get a receipt back: what was delivered, the old total and the new one. Read the counters before you tell your user it worked.
+
+```mermaid
+flowchart TD
+    A["HTTP 200 response"] --> B{"earned_total_likes above 0?"}
+    B -->|Yes| C["Show old and new totals"]
+    B -->|No| D{"already_claimed above 0?"}
+    D -->|Yes| E["Come back after 24 hours"]
+    D -->|No| F["Check limit_hit and failed"]
+```
+
+`GET | POST` `/engagement/likes/likesGenerator`
+
+<table width="100%">
+<thead>
+<tr>
+<th width="234" align="left">Parameter</th>
+<th width="125" align="left">Required</th>
+<th width="125" align="left">Default</th>
+<th width="516" align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>uid</code>, <code>region</code></td><td>Yes</td><td>-</td><td>One target account per request</td></tr>
+<tr><td><code>count</code></td><td>No</td><td><code>10</code></td><td>1 to 100</td></tr>
+<tr><td><code>cursor</code></td><td>No</td><td>-</td><td>Continuation for counts 21 to 100</td></tr>
+</tbody>
+</table>
+
+<table width="100%">
+<thead>
+<tr>
+<th width="429" align="left">Count</th>
+<th width="571" align="left">Minimum plan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1 to 10</td><td>Student</td></tr>
+<tr><td>11 to 20</td><td>Essential</td></tr>
+<tr><td>21 to 50</td><td>Basic</td></tr>
+<tr><td>51 to 100</td><td>Growth</td></tr>
+</tbody>
+</table>
+
+> [!WARNING]
+> **Current limit:** a maximum of 20 likes is served per request because of game limitations. An account can receive likes once every 24 hours.
+
+```bash
+curl "https://apis.hlgamingofficial.com/apis/games/modules/freefire/engagement/likes/likesGenerator?uid=464598307&region=PK&count=10" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+<details>
+<summary><strong>Response schema</strong></summary>
+
+```json
+{
+  "call_id": "call_example",
+  "data": {
+    "status": "completed",
+    "requested": 10,
+    "attempted": 10,
+    "success": 10,
+    "failed": 0,
+    "limit_hit": 0,
+    "already_claimed": 0,
+    "earned_total_likes": 10,
+    "target": { "uid": "464598307", "old_likes": 120, "new_likes": 130 },
+    "request_id": "req_example",
+    "usage": { "usedToday": 4, "dailyLimit": 166 }
+  }
+}
+```
+
+HTTP 200 means the request was processed. Check `earned_total_likes` to confirm delivery.
+
+</details>
+
+**[Full Likes Generator documentation](https://www.hlgamingofficial.com/page/free-fire-likes-generator-api)**
+
 ---
 
-### Response Details
+## Usage and errors
 
-| Field | Description |
-|--------|--------------|
-| `valid` | Indicates if the UID exists (`true` or `false`). |
-| `AccountName` | Player’s in-game name retrieved from Free Fire servers. |
-| `AccountLevel` | Player’s current account level. |
-| `region` | Region code where the player account exists. |
-| `usage` | Real-time quota tracking for your daily API usage. |
+Things go wrong sometimes. When they do, this is the whole decision your code has to make.
 
----
+```mermaid
+flowchart LR
+    A["Response"] --> B{"Success?"}
+    B -->|Yes| C["Use data"]
+    B -->|No| D{"error.retryable?"}
+    D -->|Yes| E["Wait, then retry with a limit"]
+    D -->|No| F["Fix request, key or plan"]
+```
 
-### Developer Notes
+Responses report daily and monthly quota in `usage`. For Likes, `usage` and `request_id` are inside `data` on success.
 
-- Every request is validated and cached for efficiency.  
-- Supports **14+ Garena regions** globally.  
-- Ideal for apps and systems needing **instant UID verification**.  
-- Invalid or malformed UIDs will return a `valid: false` response.  
-- You can monitor daily usage with the `usage` object in the response.
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ERR_GLOBAL_API_027",
+    "title": "Operation not available on your plan",
+    "status": 403,
+    "retryable": false
+  },
+  "request_id": "req_example",
+  "timestamp": "2026-12-09T04:10:12.481Z"
+}
+```
 
----
+<table width="100%">
+<thead>
+<tr>
+<th width="148" align="left">Status</th>
+<th width="386" align="left">Meaning</th>
+<th width="466" align="left">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>400</td><td>Invalid request values</td><td>Fix the request</td></tr>
+<tr><td>401</td><td>Key missing or not verified</td><td>Check your key</td></tr>
+<tr><td>403</td><td>Plan or key not allowed</td><td>Check plan and key status</td></tr>
+<tr><td>404</td><td>Unknown route or account not found</td><td>Check path, UID and region</td></tr>
+<tr><td>429</td><td>Quota reached</td><td>Wait for reset or upgrade</td></tr>
+<tr><td>500, 502, 503</td><td>Server or service problem</td><td>Retry only if <code>error.retryable</code> is <code>true</code></td></tr>
+</tbody>
+</table>
 
-👉 For the **full developer documentation** and advanced integration examples, visit:  
-[https://www.hlgamingofficial.com/p/free-fire-account-uid-validation-api.html](https://www.hlgamingofficial.com/p/free-fire-account-uid-validation-api.html)
-
-
-## Support & Contact
-
-If you experience any technical issues, encounter authentication errors, or require help with API integration, the **HL Gaming Official Support Team** is available to assist you. We handle bug reports, feature requests, and developer onboarding for the Free Fire API (All-in-One).
-
-You can contact us through any of the following methods:
-
-- 📩 **Email Support:** [support@hlgamingofficial.com](mailto:support@hlgamingofficial.com)  
-- 🌐 **Official Contact Page:** [HL Gaming Official Contact](https://www.hlgamingofficial.com/p/contact-us.html)  
-- 💬 **Community Help & Feedback:** Available through our Discord and Telegram channels (listed on the contact page).  
-
-Our support team typically responds within **24–48 hours**. For business or partnership inquiries, please include your project details and estimated request volume to receive prioritized assistance.
-
----
-
-## License
-
-This API and its related assets are **developed and maintained by HL Gaming Official**.  
-All rights are reserved under the **HL Gaming Official License Agreement**.  
-Unauthorized use, modification, resale, or redistribution of the API or its source code is strictly prohibited.
-
-Developers may only use this API for **personal, non-commercial, or approved commercial projects** after obtaining written authorization from HL Gaming Official.
-
-For licensing questions or commercial use approval, please contact us at  
-📧 [support@hlgamingofficial.com](mailto:support@hlgamingofficial.com)
+Each API has its own endpoint error codes, listed in its documentation.
 
 ---
 
-### **Developed & Maintained by HL Gaming Official**
-Pioneering reliable, global Free Fire API services for developers and gamers worldwide.
+## Migrating from the previous API
+
+Already using the old endpoint? Most of the work is renaming. This map shows where everything moved.
+
+<table width="100%">
+<thead>
+<tr>
+<th width="195" align="left">Item</th>
+<th width="416" align="left">Previous</th>
+<th width="390" align="left">v2</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Host</td><td><code>proapis.hlgamingofficial.com</code></td><td><code>apis.hlgamingofficial.com</code></td></tr>
+<tr><td>Authentication</td><td><code>useruid</code> and <code>api</code> in the query</td><td><code>X-API-KEY</code> header</td></tr>
+<tr><td>Parameters</td><td><code>PlayerUid</code>, <code>sectionName</code></td><td><code>uid</code>; one path per API</td></tr>
+<tr><td>Profile</td><td><code>result.AccountInfo</code></td><td><code>data.basicInfo</code></td></tr>
+<tr><td>Name, likes</td><td><code>AccountName</code>, <code>AccountLikes</code></td><td><code>nickname</code>, <code>liked</code></td></tr>
+<tr><td>Guild</td><td><code>GuildInfo</code></td><td><code>clanBasicInfo</code></td></tr>
+<tr><td>Outfit</td><td><code>EquippedOutfit</code></td><td><code>profileInfo.clothes</code></td></tr>
+<tr><td>Stats keys</td><td><code>detailedstats</code>, <code>gamesplayed</code></td><td><code>detailedStats</code>, <code>gamesPlayed</code></td></tr>
+<tr><td>Validation</td><td><code>result.valid</code></td><td><code>data.exists</code></td></tr>
+<tr><td>Likes delivered</td><td><code>LikesGivenByAPI</code></td><td><code>data.earned_total_likes</code></td></tr>
+</tbody>
+</table>
+
+---
+
+## Best practices
+
+- Call the API from your backend and store the key in an environment variable.
+- Validate `uid` and `region` before spending a request.
+- Handle empty objects, empty strings and `null` values.
+- Retry only when `error.retryable` is `true`, with backoff and a retry cap.
+- Log `request_id` and `call_id` for support.
+- Use UTF-8 for nicknames and signatures.
+
+---
+
+## Support and license
+
+<table width="100%">
+<thead>
+<tr>
+<th width="429" align="left">Channel</th>
+<th width="571" align="left">Link</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Contact page (preferred)</td><td><a href="https://www.hlgamingofficial.com/page/contact-us">Open a ticket</a></td></tr>
+<tr><td>Developer help</td><td><a href="mailto:developers@hlgamingofficial.com">developers@hlgamingofficial.com</a></td></tr>
+<tr><td>General support</td><td><a href="mailto:support@hlgamingofficial.com">support@hlgamingofficial.com</a></td></tr>
+<tr><td>Bug bounty</td><td><a href="https://www.hlgamingofficial.com/page/bug-bounty-center">Bug bounty center</a></td></tr>
+</tbody>
+</table>
+
+Never include your API key in a support message.
+
+**License:** This API and its related assets are developed and maintained by HL Gaming Official. All rights are reserved under the HL Gaming Official License Agreement. Unauthorized use, modification, resale or redistribution of the API or its source code is prohibited. Developers may use this API for personal, non-commercial or approved commercial projects after obtaining written authorization. For licensing, contact [support@hlgamingofficial.com](mailto:support@hlgamingofficial.com).
+
+---
+
+## Technology
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-269539?style=flat-square&logo=nginx&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+<div align="center">
+
+## Ready to build?
+
+[![Get your API key](https://img.shields.io/badge/GET_YOUR_API_KEY-F97316?style=for-the-badge)](https://www.hlgamingofficial.com/page/api)
+
+**Developed and maintained by HL Gaming Official**
+
+</div>
